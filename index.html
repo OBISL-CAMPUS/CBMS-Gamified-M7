@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OBISL Campus | Module 7: Business Communication Gamified Practicum</title>
+    
+    <!-- Premium Fonts for Latin and Noto Sans Sinhala -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MathJax for rendering math equations beautifully -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                    MathJax.typesetPromise();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-light: #e0f2fe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --warning: #ea580c;
+            --warning-light: #ffedd5;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #f8fafc;
+            --card-bg: #ffffff;
+            --app-bg: #f8fafc;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --glow: 0 0 15px rgba(217, 119, 6, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Fixed App Layout Frame - Adaptive Desktop Stretch */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            max-width: 1280px; /* Gorgeous widescreen desktop maximum, centers automatically on wider displays */
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header - 8vh */
+        .app-header {
+            height: 8vh;
+            background-color: var(--primary);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 3px solid var(--accent);
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.3px;
+        }
+
+        /* Dual-Button Language Switcher */
+        .lang-switch {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent);
+            color: var(--text-light);
+        }
+
+        /* Progress Tracking Meter */
+        .master-progress-bar {
+            height: 5px;
+            background-color: #334155;
+            width: 100%;
+            position: relative;
+            z-index: 99;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Navigation Tab Bar */
+        .app-nav {
+            height: 6vh;
+            background-color: var(--primary-light);
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 99;
+        }
+
+        .nav-tab {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: none;
+            text-align: center;
+        }
+
+        .nav-tab.active {
+            color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .nav-tab.completed {
+            color: var(--success);
+        }
+
+        /* Adaptive Dual-Column Split Workspace Containers */
+        .main-split-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Top Interactive Canvas Container */
+        .canvas-container {
+            height: 37vh;
+            background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #appCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Dynamic Start Game Overlay Cover Screen */
+        .game-overlay-cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            z-index: 50;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(4px);
+        }
+
+        .game-overlay-cover.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .overlay-badge {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            border: 1px solid rgba(2, 132, 199, 0.2);
+        }
+
+        .overlay-title {
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .overlay-desc {
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.5;
+            max-width: 320px;
+            margin-bottom: 20px;
+        }
+
+        .btn-start-game {
+            background-color: var(--accent);
+            color: var(--text-light);
+            border: none;
+            padding: 10px 24px;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-start-game:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        /* Swipe Instruction Pill Overlay */
+        .swipe-instruction {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(15, 23, 42, 0.9);
+            color: var(--text-light);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Bottom Viewport Content Container */
+        .content-viewport {
+            height: 43vh;
+            background-color: var(--app-bg);
+            position: relative;
+        }
+
+        .viewport-scroller {
+            height: 100%;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            padding: 16px;
+        }
+
+        .step-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 260px; /* Isolated scroll locking for mobile view tracking */
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            border-left: 5px solid #cbd5e1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-card:last-child {
+            margin-bottom: 16px;
+        }
+
+        .step-card.active {
+            border-left-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .step-card.completed {
+            border-left-color: var(--success);
+        }
+
+        .step-badge {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 800;
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .step-card.active .step-badge {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .step-card.completed .step-badge {
+            background-color: var(--success-light);
+            color: var(--success);
+        }
+
+        .step-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        /* Controls Panel inside card */
+        .game-controls {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px dashed rgba(0,0,0,0.08);
+        }
+
+        .slider-group {
+            margin-bottom: 10px;
+        }
+
+        .slider-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 4px;
+        }
+
+        .control-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+            transition: background 0.3s ease;
+        }
+
+        .control-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .btn-action {
+            width: 100%;
+            background-color: var(--accent);
+            color: var(--text-light);
+            border: none;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.15);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-action.completed-btn {
+            background-color: var(--success);
+            box-shadow: 0 4px 6px rgba(22, 163, 74, 0.15);
+        }
+
+        /* Rewrite Workspace Preview for Game 4 */
+        .sandbox-preview-container {
+            background-color: #0f172a;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sandbox-header {
+            font-size: 9px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 4px;
+        }
+
+        .sandbox-text {
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.4;
+            font-family: monospace;
+            white-space: pre-wrap;
+            min-height: 80px;
+        }
+
+        /* Knowledge Expanders */
+        .knowledge-expander {
+            margin-top: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+        }
+
+        .expander-header {
+            background-color: #f8fafc;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .expander-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--card-bg);
+            font-size: 11px;
+            color: var(--text-dark);
+        }
+
+        .expander-content.open {
+            max-height: 380px;
+            padding: 12px;
+            border-top: 1px solid #e2e8f0;
+            overflow-y: auto;
+        }
+
+        .theory-box {
+            background-color: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 8px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .formula-badge {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            margin: 6px 0;
+        }
+
+        /* Flexible Scroller End Spacer to guarantee full align scrolls */
+        .scroll-spacer {
+            height: 260px;
+            transition: height 0.3s ease;
+        }
+
+        /* Floating Badge Button and Click Note */
+        .badge-trigger-container {
+            position: absolute;
+            bottom: 8vh;
+            right: 16px;
+            z-index: 110;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .badge-tooltip {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            max-width: 140px;
+            text-align: right;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .badge-trigger-btn {
+            background-color: #cbd5e1;
+            color: #64748b;
+            border: 3px solid #94a3b8;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .badge-trigger-btn.unlocked {
+            background-color: var(--gold-light);
+            color: var(--gold);
+            border-color: var(--gold);
+            box-shadow: var(--glow);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7); }
+            70% { transform: scale(1.08); box-shadow: 0 0 15px 10px rgba(217, 119, 6, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+        }
+
+        /* Sticky Footer - 6vh */
+        .app-footer {
+            height: 6vh;
+            background-color: var(--primary);
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 100;
+            letter-spacing: 0.3px;
+        }
+
+        .app-footer strong {
+            color: var(--text-light);
+            margin-left: 3px;
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: absolute;
+            top: 9vh;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background-color: #0f172a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--accent);
+            text-align: center;
+        }
+
+        .toast.active {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        /* Credentials Endorsement Modal */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cert-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            border: 6px double var(--gold);
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.open .cert-card {
+            transform: scale(1);
+        }
+
+        .cert-header {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .cert-sub {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .cert-badge-svg {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 12px;
+            animation: rotateBadge 12s linear infinite;
+        }
+
+        @keyframes rotateBadge {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cert-recipient {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cert-name-input {
+            width: 80%;
+            border: none;
+            border-bottom: 2px solid var(--accent);
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 4px 0 12px;
+            outline: none;
+            background: transparent;
+            padding: 4px;
+        }
+
+        .cert-name-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+        .cert-body {
+            font-size: 11px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .cert-signature-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .signature-block {
+            text-align: center;
+        }
+
+        .signature-line {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--primary-light);
+            margin-bottom: 2px;
+        }
+
+        .signature-title {
+            font-size: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2px;
+        }
+
+        .btn-close-modal {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 8px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+
+        .btn-close-modal:hover {
+            background-color: var(--accent);
+            color: var(--text-light);
+        }
+
+        /* -----------------------------------------
+           DESKTOP ADAPTIVE STRETCH RESPONSIVE STYLES
+           ----------------------------------------- */
+        @media (min-width: 768px) {
+            /* Transform workspace layout into an elegant side-by-side dashboard */
+            .main-split-container {
+                flex-direction: row;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .canvas-container {
+                flex: 1.3; /* Gives canvas interactive workspace prominent layout space */
+                height: 100% !important; /* Forces canvas to stretch full height of work area */
+                border-bottom: none;
+                border-right: 2px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .content-viewport {
+                flex: 1;
+                height: 100% !important; /* Forces scroller panel to stretch full height */
+            }
+
+            .step-card {
+                margin-bottom: 80px; /* Reduced margin to keep scrolls clean on desktop */
+            }
+
+            .scroll-spacer {
+                height: 400px; /* Gives plenty of scroll room on wide screens */
+            }
+
+            .badge-trigger-container {
+                bottom: 8vh;
+                right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Live Toast Feed -->
+    <div id="appToast" class="toast">Practicum Feed</div>
+
+    <!-- App Header (8vh) -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-title">OBISL GAMIFIED LEARNING</span>
+        <span class="brand-subtitle" id="headerSubtitle">CBMS • MODULE 7: BUSINESS COMMUNICATION</span>
+      </div>
+      <!-- Sibling Dual Switch Language Selector -->
+      <div class="lang-switch">
+        <button id="lang-en-btn" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button id="lang-si-btn" class="lang-btn" onclick="setLanguage('si')">සිංහල</button>
+      </div>
+    </header>
+
+    <!-- Global Progress Tracking Meter -->
+    <div class="master-progress-bar">
+      <div class="progress-fill" id="mainProgressFill"></div>
+    </div>
+
+    <!-- Navigation Tab Bar (6vh) -->
+    <nav class="app-nav">
+      <button class="nav-tab active" onclick="jumpToStep(0)" id="tab0">SMCR WAVE</button>
+      <button class="nav-tab" onclick="jumpToStep(1)" id="tab1">CHANNELS</button>
+      <button class="nav-tab" onclick="jumpToStep(2)" id="tab2">GOVERNANCE</button>
+      <button class="nav-tab" onclick="jumpToStep(3)" id="tab3">EQUILIBRIUM</button>
+    </nav>
+
+    <!-- Main Workspace Container (Adaptive Split View) -->
+    <div class="main-split-container">
+      
+      <!-- Left Column / Top Viewport Canvas (37vh on Mobile, Dynamic height on Desktop) -->
+      <div class="canvas-container">
+        
+        <!-- Interactive Screen Instructions -->
+        <div class="swipe-instruction" id="topInstruction">
+          <span>Cleanse the communication wave by dragging items</span>
+        </div>
+
+        <!-- GAME 1 SCREEN OVERLAY COVER -->
+        <div class="game-overlay-cover" id="cover0">
+          <span class="overlay-badge" id="coverBadge0">ACTIVITY 1</span>
+          <h3 class="overlay-title" id="coverTitle0">SMCR Propagation Wave</h3>
+          <p class="overlay-desc" id="coverDesc0">Berlo's communication waveform is heavily distorted by semantic, physiological, and emotional noise. Route the floating barriers to stabilize the signal wave!</p>
+          <button class="btn-start-game" onclick="startGame(0)" id="coverBtn0">START ACTIVITY</button>
+        </div>
+
+        <!-- GAME 2 SCREEN OVERLAY COVER -->
+        <div class="game-overlay-cover hidden" id="cover1">
+          <span class="overlay-badge" id="coverBadge1">ACTIVITY 2</span>
+          <h3 class="overlay-title" id="coverTitle1">Quadratic Network Restructuring</h3>
+          <p class="overlay-desc" id="coverDesc1">An unmanaged network of 10 people generates 45 overlapping channels. Reorganize them into 2 agile squads of 5 members to reach strategic efficiency!</p>
+          <button class="btn-start-game" onclick="startGame(1)" id="coverBtn1">START ACTIVITY</button>
+        </div>
+
+        <!-- GAME 3 SCREEN OVERLAY COVER -->
+        <div class="game-overlay-cover hidden" id="cover2">
+          <span class="overlay-badge" id="coverBadge2">ACTIVITY 3</span>
+          <h3 class="overlay-title" id="coverTitle2">Meeting Governance Timeline</h3>
+          <p class="overlay-desc" id="coverDesc2">Inefficient corporate meetings drain deep focus hours. Drag and sequence outcome agendas, active facilitation, and action matrices into their correct phases.</p>
+          <button class="btn-start-game" onclick="startGame(2)" id="coverBtn2">START ACTIVITY</button>
+        </div>
+
+        <!-- GAME 4 SCREEN OVERLAY COVER -->
+        <div class="game-overlay-cover hidden" id="cover3">
+          <span class="overlay-badge" id="coverBadge3">ACTIVITY 4</span>
+          <h3 class="overlay-title" id="coverTitle3">Executive Equilibrium Sandbox</h3>
+          <p class="overlay-desc" id="coverDesc3">A production shutdown warning drafted by engineering is confusing and hostile. Calibrate readability values to achieve a perfect Gunning-Fog index.</p>
+          <button class="btn-start-game" onclick="startGame(3)" id="coverBtn3">START ACTIVITY</button>
+        </div>
+
+        <canvas id="appCanvas"></canvas>
+      </div>
+
+      <!-- Right Column / Bottom Viewport Content Container -->
+      <div class="content-viewport" id="viewport">
+        <div class="viewport-scroller" id="scroller">
+
+          <!-- STEP 1 CARD -->
+          <div class="step-card active" id="card0">
+            <span class="step-badge" id="badge0">MODULE 7 • STEP 1</span>
+            <h2 class="step-title" id="title0">Berlo's SMCR Wave Filtration</h2>
+            <p class="step-desc" id="desc0">
+              A corporate communication wave is propagating from Source to Receiver. However, environmental and cognitive 'Noise' blocks clear transmission. Drag each active barrier block on the canvas into its corresponding filter grid at the top of the viewport.
+            </p>
+
+            <div class="game-controls">
+              <button class="btn-action" onclick="resetStep(0)" id="btn0">
+                <span>RESTART WAVEPATH SIGNAL</span>
+              </button>
+            </div>
+
+            <div class="knowledge-expander">
+              <div class="expander-header" onclick="toggleExpander(0)">
+                <span id="expanderTitle0">SMCR THEORETICAL FRAMEWORK</span>
+                <span>▼</span>
+              </div>
+              <div class="expander-content" id="expanderContent0">
+                <p>The Sender-Message-Channel-Receiver model asserts that effective communication depends on matching skills, attitudes, and cultural context.</p>
+                <div class="theory-box">
+                  "Hearing is simply physiological reception; Listening requires empathetic, cognitive filtering of noise."
+                </div>
+                <p><strong>Barrier Classifications:</strong></p>
+                <ul>
+                  <li><strong>Technical / Physical:</strong> Environmental disruptions, poor internet networks, spatial distances.</li>
+                  <li><strong>Socio-Psychological:</strong> Defensive cognitive biases, semantic jargon, extreme emotions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2 CARD -->
+          <div class="step-card" id="card1">
+            <span class="step-badge" id="badge1">MODULE 7 • STEP 2</span>
+            <h2 class="step-title" id="title1">Quadratic Communication Paths</h2>
+            <p class="step-desc" id="desc1">
+              As nodes scale linearly, potential coordination channels grow quadratically: $C = \frac{n(n-1)}{2}$. High channel count induces cognitive drag. 
+              <strong>Your task:</strong> Segment the bloated network of 10 people (45 channels) into two agile, self-contained squads of 5 people each to minimize communication overhead.
+            </p>
+
+            <div class="game-controls">
+              <div class="slider-header" style="margin-bottom: 8px;">
+                <span id="lblSquadInfo">Interactive Network Architect</span>
+              </div>
+              <div style="font-size: 11px; margin-bottom: 10px; color: var(--text-muted);" id="lblStep1Task">
+                Click individual nodes on the canvas to allocate them to Squad A (Light Blue) or Squad B (Orange). Reach exactly 5 nodes per squad.
+              </div>
+              <div class="slider-header" style="border-top: 1px dashed rgba(0,0,0,0.1); padding-top: 10px;">
+                <span id="lblTotalChannels">Bloated Channels (Before):</span>
+                <span id="valTotalChannels" style="font-weight: 800; color: var(--warning);">45</span>
+              </div>
+              <div class="slider-header" style="margin-top: 4px;">
+                <span id="lblOptimizedChannels">Optimized Channels (Target: 21):</span>
+                <span id="valOptimizedChannels" style="font-weight: 800; color: var(--accent);">0</span>
+              </div>
+              <button class="btn-action" onclick="validateStep1()" id="btn1" style="margin-top: 10px;">
+                <span>VALIDATE TEAM STRUCTURE</span>
+              </button>
+            </div>
+
+            <div class="knowledge-expander">
+              <div class="expander-header" onclick="toggleExpander(1)">
+                <span id="expanderTitle1">THE LAW OF COMMUNICATION NETWORKS</span>
+                <span>▼</span>
+              </div>
+              <div class="expander-content" id="expanderContent1">
+                <p><strong>The Quadratic Channel Equation:</strong></p>
+                <div class="formula-badge">C = \frac{n(n - 1)}{2}</div>
+                <p>For 10 individuals in an unmanaged network, there are 45 individual loops. By unbundling them into two isolated clusters of 5 ($5 \times 4 / 2 = 10$ loops each) and adding a single liaison interface bridge link ($10 + 10 + 1$), the total pathways drop to 21.</p>
+                <div class="theory-box">
+                  This process, known as Agile Restructuring, resolves administrative blockages and dramatically increases alignment speeds.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3 CARD -->
+          <div class="step-card" id="card2">
+            <span class="step-badge" id="badge2">MODULE 7 • STEP 3</span>
+            <h2 class="step-title" id="title2">High-Performance Meeting Governance</h2>
+            <p class="step-desc" id="desc2">
+              Unstructured meetings destroy corporate productivity. Drag and order the administrative timeline blocks on the canvas into their respective governance phases: Pre-Meeting, During, and Post-Meeting.
+            </p>
+
+            <div class="game-controls">
+              <button class="btn-action" onclick="resetStep(2)" id="btn2">
+                <span>RESTART TIMELINE</span>
+              </button>
+            </div>
+
+            <div class="knowledge-expander">
+              <div class="expander-header" onclick="toggleExpander(2)">
+                <span id="expanderTitle2">THE GOVERNANCE PROCESS</span>
+                <span>▼</span>
+              </div>
+              <div class="expander-content" id="expanderContent2">
+                <p>Successful strategic coordination is structured as a pipeline:</p>
+                <ul>
+                  <li><strong>Pre-Meeting:</strong> Outcome Agenda distributed 24 hours prior. Identify items as Info, Discussion, or Decision.</li>
+                  <li><strong>During Meeting:</strong> Assertive timekeeping, minimizing administrative arguments, drawing out quiet expert voices.</li>
+                  <li><strong>Post-Meeting:</strong> Circulate task-owner-deadline matrix within 4 hours.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4 CARD -->
+          <div class="step-card" id="card3">
+            <span class="step-badge" id="badge3">MODULE 7 • STEP 4</span>
+            <h2 class="step-title" id="title3">Executive Sandbox & BLUF Rewrite</h2>
+            <p class="step-desc" id="desc3">
+              An production shutdown at Apex Aerospace has caused panic. The original warning email drafted by engineering is confusing, accusatory, and full of passive jargon. Adjust Clarity, Concreteness, and Courtesy metrics below to reorganize the message.
+            </p>
+
+            <div class="game-controls">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span id="lblClarity">Clarity & BLUF Layout</span>
+                  <span id="valClarity">20%</span>
+                </div>
+                <input type="range" class="control-slider" id="sldClarity" min="20" max="100" step="20" value="20" oninput="updateBalanceSliders()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span id="lblConcrete">Concreteness & Metrics</span>
+                  <span id="valConcrete">20%</span>
+                </div>
+                <input type="range" class="control-slider" id="sldConcrete" min="20" max="100" step="20" value="20" oninput="updateBalanceSliders()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span id="lblCourtesy">Courtesy & constructive Tone</span>
+                  <span id="valCourtesy">20%</span>
+                </div>
+                <input type="range" class="control-slider" id="sldCourtesy" min="20" max="100" step="20" value="20" oninput="updateBalanceSliders()">
+              </div>
+
+              <!-- Interactive Sandbox Live Email Preview -->
+              <div class="sandbox-preview-container">
+                <div class="sandbox-header" id="lblDraftHeader">Live Draft Workspace</div>
+                <div class="sandbox-text" id="draftLivePreview">Draft loading...</div>
+              </div>
+
+              <button class="btn-action" onclick="validateStep3()" id="btn3" style="margin-top: 10px;">
+                <span>BALANCE SCALE</span>
+              </button>
+            </div>
+
+            <div class="knowledge-expander">
+              <div class="expander-header" onclick="toggleExpander(3)">
+                <span id="expanderTitle3">GUNNING-FOG READABILITY LAW</span>
+                <span>▼</span>
+              </div>
+              <div class="expander-content" id="expanderContent3">
+                <p>The Gunning-Fog readability formula calculates complexity levels:</p>
+                <div class="formula-badge">Grade = 0.4 \times \left[ \left( \frac{\text{Words}}{\text{Sentences}} \right) + 100 \times \left( \frac{\text{Complex Words}}{\text{Words}} \right) \right]</div>
+                <p>High executive writing targets <strong>Grade 8 - 10</strong>. Jargon pushes signals into administrative friction, resulting in delayed responses.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Spacer element guaranteeing scroll tracking accuracy on all screens -->
+          <div class="scroll-spacer"></div>
+
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Floating Badge Button & Info Tag -->
+    <div class="badge-trigger-container">
+      <div class="badge-tooltip" id="badgeTooltip">Complete all 4 activities to claim your Professional Certificate!</div>
+      <button class="badge-trigger-btn" id="badgeTrigger" onclick="handleBadgeClick()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Permanent Footer Footer (6vh) -->
+    <footer class="app-footer">
+      <span id="footerText">OBISL Campus • Concept by Michael Ranuka Gamage • CBMS Module 7</span>
+    </footer>
+
+    <!-- Interactive Certificate Modal -->
+    <div class="modal-overlay" id="certModal">
+      <div class="cert-card">
+        <h2 class="cert-header">OBISL CAMPUS</h2>
+        <div class="cert-sub" id="lblCertSub">Executive Credentials</div>
+        
+        <!-- Golden Glowing Rotating SVG Badge -->
+        <svg class="cert-badge-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#d97706" stroke-width="3"/>
+          <path d="M50,15 L60,35 L82,38 L66,54 L70,76 L50,65 L30,76 L34,54 L18,38 L40,35 Z" fill="#d97706"/>
+          <text x="50" y="53" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">CBMS</text>
+        </svg>
+
+        <p class="cert-recipient" id="lblRecipient">Enter your name for credentials endorsement:</p>
+        <input type="text" class="cert-name-input" id="studentCertName" placeholder="STUDENT NAME / ශිෂ්‍යයාගේ නම" oninput="saveStudentName()">
+        
+        <p class="cert-body" id="certBody">
+          This credential honors executive proficiency in organizational signal deconstruction, network optimization, and high-stakes workplace communication dynamics.
+        </p>
+
+        <div class="cert-signature-row">
+          <div class="signature-block">
+            <div class="signature-line" style="font-family: 'Georgia', serif; font-weight: bold; color: #1e3a8a;">Michael Ranuka Gamage</div>
+            <div class="signature-title" id="sigDirector">Course Director</div>
+          </div>
+          <div class="signature-block">
+            <div class="signature-line" style="font-family: 'Georgia', serif; font-weight: bold; color: #1e3a8a;">OBISL REGISTRAR</div>
+            <div class="signature-title" id="sigBoard">Academic Board</div>
+          </div>
+        </div>
+
+        <button class="btn-close-modal" onclick="closeCertModal()" id="btnCloseCert">CLOSE CREDENTIALS</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /************************************************************************
+     * 1. GLOBAL STATE DECLARATIONS & SYSTEM INITIALIZATION
+     ************************************************************************/
+    // State variables
+    let activeTab = 0;
+    let currentLanguage = 'en';
+    let stepCompleted = [false, false, false, false];
+    let gameStarted = [false, false, false, false]; // Tracks if start screen is dismissed for each step
+    let cachedStudentName = '';
+
+    // Canvas & Context Setup
+    let canvas, ctx;
+    let dpr = window.devicePixelRatio || 1;
+    let W = 500;
+    let H = 200;
+
+    // Interaction Coordinator Tracking
+    let mouse = { x: 0, y: 0, isDown: false };
+    let dragIndex = -1;
+    let particles = [];
+
+    // --- ACTIVITY 1 STATE: SMCR PROPAGATION ENGINE ---
+    let signalWaves = [];
+    let noiseItems = [];
+    let filterBays = [];
+    let waveFriction = 0.35; // Friction dampener, drops to 0 once all sorted
+
+    // --- ACTIVITY 2 STATE: TEAM UNBUNDLING PUZZLE ---
+    let networkNodes = [];
+
+    // --- ACTIVITY 3 STATE: MEETING TIMELINE ---
+    let pipelineBays = [];
+    let timelineBlocks = [];
+
+    // --- ACTIVITY 4 STATE: EQUILIBRIUM SCALE ---
+    let balanceValClarity = 20;
+    let balanceValConcrete = 20;
+    let balanceValCourtesy = 20;
+    let beamRotationAngle = 0.15; // Initial tilt based on imbalance
+
+    /************************************************************************
+     * 2. BILINGUAL DICTIONARY MATRIX
+     ************************************************************************/
+    const dictionary = {
+      en: {
+        subtitle: "CBMS • MODULE 7: BUSINESS COMMUNICATION",
+        tab0: "SMCR Wave",
+        tab1: "Channels",
+        tab2: "Governance",
+        tab3: "Equilibrium",
+        badge0: "MODULE 7 • STEP 1",
+        title0: "Berlo's SMCR Wave Filtration",
+        desc0: "A corporate communication wave is propagating from Source to Receiver. However, environmental and cognitive 'Noise' blocks clear transmission. Drag each active barrier block on the canvas into its corresponding filter grid at the top of the viewport.",
+        btn0_restart: "RESTART WAVEPATH SIGNAL",
+        btn0_completed: "SIGNAL FLOW SECURED ✓",
+        expanderTitle0: "SMCR THEORETICAL FRAMEWORK",
+        badge1: "MODULE 7 • STEP 2",
+        title1: "Quadratic Communication Paths",
+        desc1: "As nodes scale linearly, potential coordination channels grow quadratically: $C = \\frac{n(n-1)}{2}$. High channel count induces cognitive drag. Your task: Segment the bloated network of 10 people (45 channels) into two agile, self-contained squads of 5 people each to minimize communication overhead.",
+        lblSquadInfo: "Interactive Network Architect",
+        lblStep1Task: "Click individual nodes on the canvas to allocate them to Squad A (Light Blue) or Squad B (Orange). Reach exactly 5 nodes per squad.",
+        lblTotalChannels: "Bloated Channels (Before):",
+        lblOptimizedChannels: "Optimized Channels (Target: 21):",
+        btn1_validate: "VALIDATE TEAM STRUCTURE",
+        btn1_completed: "CHANNELS OPTIMIZED ✓",
+        expanderTitle1: "THE LAW OF COMMUNICATION NETWORKS",
+        badge2: "MODULE 7 • STEP 3",
+        title2: "High-Performance Meeting Governance",
+        desc2: "Unstructured meetings destroy corporate productivity. Drag and order the administrative timeline blocks on the canvas into their respective governance phases: Pre-Meeting, During, and Post-Meeting.",
+        btn2_restart: "RESTART TIMELINE",
+        btn2_completed: "MEETING SYSTEMIZED ✓",
+        expanderTitle2: "THE GOVERNANCE PROCESS",
+        badge3: "MODULE 7 • STEP 4",
+        title3: "Executive Sandbox & BLUF Rewrite",
+        desc3: "A production shutdown at Apex Aerospace has caused panic. The original warning email drafted by engineering is confusing, accusatory, and full of passive jargon. Adjust Clarity, Concreteness, and Courtesy metrics below to reorganize the message.",
+        lblClarity: "Clarity & BLUF Layout",
+        lblConcrete: "Concreteness & Metrics",
+        lblCourtesy: "Courtesy & Constructive Tone",
+        lblDraftHeader: "Live Draft Workspace",
+        btn3_validate: "BALANCE SCALE",
+        btn3_completed: "CREDENTIAL BADGE UNLOCKED 👑",
+        expanderTitle3: "GUNNING-FOG READABILITY LAW",
+        footerText: "OBISL Campus • Concept by Michael Ranuka Gamage • CBMS Module 7",
+        lblCertSub: "Executive Credentials",
+        lblRecipient: "Enter your name for credentials endorsement:",
+        certBody: "This credential honors executive proficiency in organizational signal deconstruction, network optimization, and high-stakes workplace communication dynamics.",
+        sigDirector: "Course Director",
+        sigBoard: "Academic Board",
+        btnCloseCert: "CLOSE CREDENTIALS",
+        toastSuccess: "Step Completed successfully!",
+        toastIncorrect: "Incorrect configuration. Please realign strategy.",
+        toastBalanced: "Scale Equilibrium reached! Badge is unlocked.",
+        instrA1: "Drag elements to correct filters to clean communication flow",
+        instrA2: "Click nodes to allocate team evenly (5 nodes per squad)",
+        instrA3: "Sort governance actions chronologically into phases",
+        instrA4: "Calibrate sliders above 80% to balance Gunning-Fog index",
+        bayTechLabel: "Technical & Physical",
+        baySocioLabel: "Socio-Psychological",
+        
+        // Start Game click screen translations
+        coverBadge0: "ACTIVITY 1",
+        coverTitle0: "SMCR Propagation Wave",
+        coverDesc0: "Berlo's communication waveform is heavily distorted by semantic, physiological, and emotional noise. Route the floating barriers to stabilize the signal wave!",
+        coverBtn0: "TOUCH TO START",
+
+        coverBadge1: "ACTIVITY 2",
+        coverTitle1: "Quadratic Network Restructuring",
+        coverDesc1: "An unmanaged network of 10 people generates 45 overlapping channels. Reorganize them into 2 agile squads of 5 members to reach strategic efficiency!",
+        coverBtn1: "TOUCH TO START",
+
+        coverBadge2: "ACTIVITY 3",
+        coverTitle2: "Meeting Governance Timeline",
+        coverDesc2: "Inefficient corporate meetings drain deep focus hours. Drag and sequence outcome agendas, active facilitation, and action matrices into their correct phases.",
+        coverBtn2: "TOUCH TO START",
+
+        coverBadge3: "ACTIVITY 4",
+        coverTitle3: "Executive Equilibrium Sandbox",
+        coverDesc3: "A production shutdown warning drafted by engineering is confusing and hostile. Calibrate readability values to achieve a perfect Gunning-Fog index.",
+        coverBtn3: "TOUCH TO START",
+
+        badgeTooltipLocked: "Complete all 4 activities to claim your Professional Certificate!",
+        badgeTooltipUnlocked: "Brilliant! Touch here to view your endorsement certificate!"
+      },
+      si: {
+        subtitle: "ව්‍යාපාර කළමනාකරණ නිපුණතා සහතික පත්‍ර පාඨමාලාව • මොඩියුලය 7",
+        tab0: "SMCR ආකෘතිය",
+        tab1: "නාලිකා",
+        tab2: "රැස්වීම් ක්‍රමවේද",
+        tab3: "තුල්‍යතාවය",
+        badge0: "මොඩියුලය 7 • පියවර 1",
+        title0: "සන්නිවේදන තරංග පෙරීම",
+        desc0: "ආයතනික සන්නිවේදන තරංගයක් සම්ප්‍රේෂකයාගේ සිට ග්‍රාහකයා දක්වා ගමන් කරයි. නමුත් විවිධ බාධක ('ඝෝෂාව') නිසා එය අඩාල වී ඇත. තරංගය පිරිසිදු කිරීමට එක් එක් බාධකය ඉහළ ඇති නිවැරදි පෙරහන වෙත ඇද දමන්න.",
+        btn0_restart: "තරංග ක්‍රියාවලිය නැවත අරඹන්න",
+        btn0_completed: "සන්නිවේදන ප්‍රවාහය සාර්ථකයි ✓",
+        expanderTitle0: "SMCR න්‍යායාත්මක පදනම",
+        badge1: "මොඩියුලය 7 • පියවර 2",
+        title1: "නාලිකා වර්ධනය සහ ආයතනික බාධා",
+        desc1: "කණ්ඩායමක සාමාජිකයන් ගණන වැඩිවන විට සන්නිවේදන නාලිකා ගණන සීඝ්‍රයෙන් වැඩිවේ: $C = \\frac{n(n-1)}{2}$. සාමාජිකයන් 10ක් සිටින විශාල කණ්ඩායමක්, සාමාජිකයන් 5 බැගින් වූ කුඩා කණ්ඩායම් දෙකකට බෙදීමෙන් සන්නිවේදන නාලිකා ප්‍රමාණය ප්‍රශස්ත කරන්න.",
+        lblSquadInfo: "අන්තර්ක්‍රියාකාරී ජාල ව්‍යුහය",
+        lblStep1Task: "කැන්වසය මත ඇති එක් එක් ලක්ෂ්‍යය ක්ලික් කර Squad A (නිල්) හෝ Squad B (තැඹිලි) සඳහා වෙන් කරන්න. එක් කණ්ඩායමකට 5 බැගින් සමානව බෙදන්න.",
+        lblTotalChannels: "පැවති නාලිකා ගණන (පෙර):",
+        lblOptimizedChannels: "ප්‍රශස්ත නාලිකා ගණන (ඉලක්කය: 21):",
+        btn1_validate: "කණ්ඩායම් ව්‍යුහය පරීක්ෂා කරන්න",
+        btn1_completed: "නාලිකා ප්‍රශස්තකරණය සාර්ථකයි ✓",
+        expanderTitle1: "සන්නිවේදන ජාල පිළිබඳ නීතිය",
+        badge2: "මොඩියුලය 7 • පියවර 3",
+        title2: "රැස්වීම් පාලන වෘත්තීය ක්‍රමවේදය",
+        desc2: "ක්‍රමවත් පාලනයක් නොමැති රැස්වීම් ව්‍යාපාරික ඵලදායීතාවයට බාධාවකි. රැස්වීම් පාලනයට අදාළ පියවරයන් නිවැරදි කාලානුරූපී අනුපිළිවෙලට කැන්වසය මත පෙළගස්වන්න.",
+        btn2_restart: "නැවත පෙළගස්වන්න",
+        btn2_completed: "රැස්වීම් පෙළගැස්ම සාර්ථකයි ✓",
+        expanderTitle2: "රැස්වීම් පාලන ක්‍රියාවලිය",
+        badge3: "මොඩියුලය 7 • පියවර 4",
+        title3: "ව්‍යාපාරික ඊමේල් කෙටුම්පත්කරණය",
+        desc3: "Apex Aerospace ආයතනයේ ඇති වූ අර්බුදකාරී තත්ත්වයක් පිළිබඳව ඉංජිනේරු අංශය විසින් සකසන ලද ඊමේල් කෙටුම්පතක් මෙහි දැක්වේ. Clarity, Concreteness, සහ Courtesy මට්ටම් සකසමින් එය පැහැදිලි වෘත්තීය මට්ටමකට පත්කරන්න.",
+        lblClarity: "BLUF විලාසය සහ පැහැදිලි බව",
+        lblConcrete: "නිශ්චිත දත්ත සහ කරුණු",
+        lblCourtesy: "වෘත්තීය සහ සුහදශීලී බව",
+        lblDraftHeader: "ඊමේල් කෙටුම්පත් පරිශ්‍රය",
+        btn3_validate: "තත්ත්ව පාලනය තහවුරු කරන්න",
+        btn3_completed: "ප්‍රවීණතා සහතිකය විවෘතයි 👑",
+        expanderTitle3: "කියවීමේ පහසුව මැනීමේ දර්ශකය",
+        footerText: "OBISL කැම්පස් • සංකල්පය මයිකල් රනුක ගමගේ • CBMS මොඩියුලය 7",
+        lblCertSub: "විධායක නිලධාරී සහතික පත්‍රය",
+        lblRecipient: "සහතිකයට නම ඇතුළත් කරන්න:",
+        certBody: "සන්නිවේදන බාධක පෙරීම, ජාල නාලිකා ප්‍රශස්තකරණය සහ ඉහළ වෘත්තීය සන්නිවේදන කුසලතා සාර්ථකව ප්‍රගුණ කිරීම වෙනුවෙන් පිරිනමන විධායක සහතිකය.",
+        sigDirector: "පාඨමාලා අධ්‍යක්ෂ",
+        sigBoard: "අධ්‍යයන මණ්ඩලය",
+        btnCloseCert: "සහතිකය වසා දමන්න",
+        toastSuccess: "පියවර සාර්ථකව සම්පූර්ණ කරන ලදී!",
+        toastIncorrect: "වැරදි ව්‍යුහයකි, කරුණාකර නැවත උත්සාහ කරන්න.",
+        toastBalanced: "සන්නිවේදන තුල්‍යතාවය උපරිමයි! සහතිකය විවෘත වී ඇත.",
+        instrA1: "බාධක තරංගය පිරිසිදු කිරීමට සුදුසු පෙරහන් වෙත බාධක ඇද දමන්න",
+        instrA2: "කණ්ඩායම් දෙක සමානව බෙදීමට ලක්ෂ්‍යයන් මත ක්ලික් කරන්න (කණ්ඩායමකට 5 බැගින්)",
+        instrA3: "රැස්වීම් කළමනාකරණ පියවර අනුපිළිවෙලට පෙළගස්වන්න",
+        instrA4: "කියවීමේ දර්ශකය ප්‍රශස්ත කිරීමට මට්ටම් 80% ට වඩා ඉහළ නංවන්න",
+        bayTechLabel: "තාක්ෂණික හා භෞතික බාධා",
+        baySocioLabel: "සමාජ-මනෝවිද්‍යාත්මක බාධා",
+
+        // Start Game click screen translations in Sinhala
+        coverBadge0: "ක්‍රියාකාරකම 1",
+        coverTitle0: "SMCR සංඥා තරංගය",
+        coverDesc0: "බර්ලෝගේ සන්නිවේදන තරංගයට විවිධ ඝෝෂා සහ බාධාවන් නිසා හානි සිදුවී ඇත. බාධා පෙරහන් කර තරංගය ස්ථාවර කරන්න!",
+        coverBtn0: "ඇරඹීමට ස්පර්ශ කරන්න",
+
+        coverBadge1: "ක්‍රියාකාරකම 2",
+        coverTitle1: "ද්විපද ජාල සංවිධානය",
+        coverDesc1: "සාමාජිකයන් 10කගේ සන්නිවේදන ජාලයක නාලිකා 45ක් ඇත. එය සාමාජිකයන් 5 බැගින් වූ කණ්ඩායම් 2කට බෙදා නාලිකා ප්‍රශස්ත කරන්න!",
+        coverBtn1: "ඇරඹීමට ස්පර්ශ කරන්න",
+
+        coverBadge2: "ක්‍රියාකාරකම 3",
+        coverTitle2: "රැස්වීම් පාලන කාලසටහන",
+        coverDesc2: "නිසරු රැස්වීම් ආයතනික කාලය නාස්ති කරයි. රැස්වීම්වලට අදාළ ක්‍රමවේද නිවැරදි අනුපිළිවෙලට කාල රාමුව මත පෙළගස්වන්න.",
+        coverBtn2: "ඇරඹීමට ස්පර්ශ කරන්න",
+
+        coverBadge3: "ක්‍රියාකාරකම 4",
+        coverTitle3: "ඊමේල් සන්නිවේදන තුල්‍යතාවය",
+        coverDesc3: "තාක්ෂණික අර්බුදයක් සඳහා සකසන ලද ඊමේල් පණිවිඩය පැහැදිලි, සත්‍ය හා සුහදශීලී වෘත්තීය මට්ටමකට තුලනය කරන්න.",
+        coverBtn3: "ඇරඹීමට ස්පර්ශ කරන්න",
+
+        badgeTooltipLocked: "සහතිකය ලබා ගැනීමට ක්‍රියාකාරකම් 4ම සම්පූර්ණ කරන්න!",
+        badgeTooltipUnlocked: "විශිෂ්ටයි! සහතිකය ලබා ගැනීමට මෙතැන ස්පර්ශ කරන්න!"
+      }
+    };
+
+    /************************************************************************
+     * 3. INITIALIZATION PIPELINE
+     ************************************************************************/
+    window.addEventListener('load', () => {
+      canvas = document.getElementById('appCanvas');
+      ctx = canvas.getContext('2d');
+
+      setupResize();
+      setupInputListeners();
+      initStep0();
+      initStep2();
+      updateBalanceSliders(); // Load standard draft rewrite preview
+      
+      // Load saved user name if existing
+      const localName = localStorage.getItem('obisl_student_name');
+      if (localName) {
+        cachedStudentName = localName;
+        document.getElementById('studentCertName').value = localName;
+      }
+
+      animate();
+    });
+
+    function setupResize() {
+      const container = canvas.parentElement;
+      const rect = container.getBoundingClientRect();
+      W = rect.width;
+      H = rect.height;
+
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+
+      ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+
+      // Re-proportion dynamic signal wave elements to adapt to width stretch
+      if (signalWaves.length > 0) {
+        for (let i = 0; i < signalWaves.length; i++) {
+          signalWaves[i].x = (i / 30) * W;
+        }
+      }
+
+      // Re-map elements positions based on responsive geometry
+      mapResponsiveCoordinates();
+    }
+
+    window.addEventListener('resize', setupResize);
+
+    function mapResponsiveCoordinates() {
+      // Step 1: Filters (top boxes)
+      filterBays = [
+        { id: 'tech', x: W * 0.05, y: 15, w: W * 0.42, h: 48, color: '#0284c7', label: 'bayTechLabel' },
+        { id: 'socio', x: W * 0.53, y: 15, w: W * 0.42, h: 48, color: '#ea580c', label: 'baySocioLabel' }
+      ];
+
+      // Reset coordinates of Step 1 items if they haven't been completed yet
+      if (noiseItems.length > 0) {
+        noiseItems.forEach((item, idx) => {
+          item.r = Math.min(W * 0.055, 26); // Keep circle radii adaptive on smaller screens
+          if (!item.isLocked) {
+            item.x = W * 0.15 + (idx % 3) * (W * 0.3);
+            item.y = H * 0.52 + Math.floor(idx / 3) * 44;
+          }
+        });
+      }
+
+      // Step 3: Pipeline Sockets
+      pipelineBays = [
+        { id: 'pre', x: W * 0.03, y: 15, w: W * 0.29, h: H * 0.45, color: '#475569', label: 'Pre-Meeting' },
+        { id: 'during', x: W * 0.355, y: 15, w: W * 0.29, h: H * 0.45, color: '#475569', label: 'During' },
+        { id: 'post', x: W * 0.68, y: 15, w: W * 0.29, h: H * 0.45, color: '#475569', label: 'Post-Meeting' }
+      ];
+
+      if (timelineBlocks.length > 0) {
+        timelineBlocks.forEach((block, idx) => {
+          block.w = W * 0.28;
+          block.h = H * 0.22;
+          if (!block.isLocked) {
+            block.x = W * 0.05 + idx * (W * 0.31);
+            block.y = H * 0.72;
+          } else if (block.socketIdx !== -1) {
+            const bay = pipelineBays[block.socketIdx];
+            block.x = bay.x + (bay.w - block.w) / 2;
+            block.y = bay.y + (bay.h - block.h) / 2;
+          }
+        });
+      }
+    }
+
+    /************************************************************************
+     * 4. APP VIEW NAVIGATION & COMPONENT ROUTING
+     ************************************************************************/
+    function jumpToStep(stepIdx) {
+      activeTab = stepIdx;
+      
+      // Update navigation tab style sheets
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById('tab' + i);
+        const card = document.getElementById('card' + i);
+        const cover = document.getElementById('cover' + i);
+        if (i === stepIdx) {
+          tab.classList.add('active');
+          card.classList.add('active');
+          // Show overlay cover if game hasn't started yet
+          if (!gameStarted[i]) {
+            cover.classList.remove('hidden');
+          } else {
+            cover.classList.add('hidden');
+          }
+        } else {
+          tab.classList.remove('active');
+          card.classList.remove('active');
+          cover.classList.add('hidden');
+        }
+      }
+
+      // Smooth programmatic viewport adjustment
+      const targetCard = document.getElementById('card' + stepIdx);
+      const scroller = document.getElementById('scroller');
+      scroller.scrollTop = targetCard.offsetTop - 16;
+
+      // Clean interactive instructional label
+      const dict = dictionary[currentLanguage];
+      const instr = document.getElementById('topInstruction');
+      if (stepIdx === 0) instr.innerText = dict.instrA1;
+      if (stepIdx === 1) instr.innerText = dict.instrA2;
+      if (stepIdx === 2) instr.innerText = dict.instrA3;
+      if (stepIdx === 3) instr.innerText = dict.instrA4;
+
+      // Re-map responsive structures instantly
+      mapResponsiveCoordinates();
+    }
+
+    // Touch to Start Button Actions
+    function startGame(stepIdx) {
+      gameStarted[stepIdx] = true;
+      const cover = document.getElementById('cover' + stepIdx);
+      cover.classList.add('hidden');
+      
+      // Lazy initialize specifically required arrays on touch start
+      if (stepIdx === 1 && networkNodes.length === 0) {
+        initStep1();
+      }
+      
+      showToast(currentLanguage === 'en' ? "Activity Started! Good Luck." : "ක්‍රියාකාරකම ඇරඹුණා! සුභ පැතුම්.", 'success');
+    }
+
+    function toggleExpander(idx) {
+      const el = document.getElementById('expanderContent' + idx);
+      el.classList.toggle('open');
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('appToast');
+      toast.innerText = msg;
+      toast.className = 'toast active ' + type;
+      setTimeout(() => {
+        toast.classList.remove('active');
+      }, 2500);
+    }
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      
+      // Sibling state highlight adjustment
+      document.getElementById('lang-en-btn').className = (lang === 'en') ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('lang-si-btn').className = (lang === 'si') ? 'lang-btn active' : 'lang-btn';
+
+      // Update structural labels
+      const dict = dictionary[lang];
+      document.getElementById('headerSubtitle').innerText = dict.subtitle;
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('tab' + i).innerText = dict['tab' + i];
+        document.getElementById('badge' + i).innerText = dict['badge' + i];
+        document.getElementById('title' + i).innerText = dict['title' + i];
+        document.getElementById('desc' + i).innerText = dict['desc' + i];
+        document.getElementById('expanderTitle' + i).innerText = dict['expanderTitle' + i];
+
+        // Start screen overlay translations
+        document.getElementById('coverBadge' + i).innerText = dict['coverBadge' + i];
+        document.getElementById('coverTitle' + i).innerText = dict['coverTitle' + i];
+        document.getElementById('coverDesc' + i).innerText = dict['coverDesc' + i];
+        document.getElementById('coverBtn' + i).innerText = dict['coverBtn' + i];
+        
+        // Translate button actions based on completion states
+        const btn = document.getElementById('btn' + i);
+        if (stepCompleted[i]) {
+          btn.innerText = dict['btn' + i + '_completed'];
+        } else {
+          if (i === 0) btn.innerText = dict.btn0_restart;
+          if (i === 1) btn.innerText = dict.btn1_validate;
+          if (i === 2) btn.innerText = dict.btn2_restart;
+          if (i === 3) btn.innerText = dict.btn3_validate;
+        }
+      }
+
+      // Live elements inside sliders
+      document.getElementById('lblClarity').innerText = dict.lblClarity;
+      document.getElementById('lblConcrete').innerText = dict.lblConcrete;
+      document.getElementById('lblCourtesy').innerText = dict.lblCourtesy;
+      document.getElementById('lblSquadInfo').innerText = dict.lblSquadInfo;
+      document.getElementById('lblStep1Task').innerText = dict.lblStep1Task;
+      document.getElementById('lblTotalChannels').innerText = dict.lblTotalChannels;
+      document.getElementById('lblOptimizedChannels').innerText = dict.lblOptimizedChannels;
+      document.getElementById('lblDraftHeader').innerText = dict.lblDraftHeader;
+
+      // Footer & Modals
+      document.getElementById('footerText').innerText = dict.footerText;
+      document.getElementById('lblCertSub').innerText = dict.lblCertSub;
+      document.getElementById('lblRecipient').innerText = dict.lblRecipient;
+      document.getElementById('certBody').innerText = dict.certBody;
+      document.getElementById('sigDirector').innerText = dict.sigDirector;
+      document.getElementById('sigBoard').innerText = dict.sigBoard;
+      document.getElementById('btnCloseCert').innerText = dict.btnCloseCert;
+
+      // Reload interactive instruction pill
+      jumpToStep(activeTab);
+
+      // RETRANSLATE CURRENT ACTIVE SCENE ASSETS
+      noiseItems.forEach(n => n.text = currentLanguage === 'en' ? n.textEn : n.textSi);
+      timelineBlocks.forEach(b => b.text = currentLanguage === 'en' ? b.textEn : b.textSi);
+
+      // Update badge click note
+      updateBadgeTooltip();
+
+      // Recompile dynamic Latex calculations cleanly via MathJax if available
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function saveStudentName() {
+      const name = document.getElementById('studentCertName').value;
+      cachedStudentName = name;
+      localStorage.setItem('obisl_student_name', name);
+    }
+
+    function updateBadgeTooltip() {
+      const dict = dictionary[currentLanguage];
+      const allDone = stepCompleted.every(v => v === true);
+      const tooltip = document.getElementById('badgeTooltip');
+      if (allDone) {
+        tooltip.innerText = dict.badgeTooltipUnlocked;
+        tooltip.style.color = "var(--success)";
+      } else {
+        tooltip.innerText = dict.badgeTooltipLocked;
+        tooltip.style.color = "#ffffff";
+      }
+    }
+
+    function handleBadgeClick() {
+      const allDone = stepCompleted.every(v => v === true);
+      if (allDone) {
+        showCertModal();
+      } else {
+        const dict = dictionary[currentLanguage];
+        showToast(dict.badgeTooltipLocked, 'warning');
+      }
+    }
+
+    /************************************************************************
+     * 5. GAME ENGINE 1 - BERLO'S SMCR FILTER
+     ************************************************************************/
+    function initStep0() {
+      stepCompleted[0] = false;
+      waveFriction = 0.35;
+      signalWaves = [];
+      
+      // Populate propagating waveforms
+      for (let i = 0; i < 30; i++) {
+        signalWaves.push({
+          x: (i / 30) * W,
+          phase: i * 0.2
+        });
+      }
+
+      const noiseData = [
+        { id: 1, type: 'tech', en: "Acoustic Echo", si: "පරිසර ඝෝෂාව" },
+        { id: 2, type: 'tech', en: "Channel Delay", si: "මන්දගාමී ජාලය" },
+        { id: 3, type: 'tech', en: "Fading Signal", si: "දුර්වල සංඥා" },
+        { id: 4, type: 'socio', en: "Sender Ego", si: "ප්‍රේරකගේ අහංකාරය" },
+        { id: 5, type: 'socio', en: "Jargon Overload", si: "පාරිභාෂිත බහුලතාවය" },
+        { id: 6, type: 'socio', en: "Confirmation Bias", si: "තහවුරු කිරීමේ නැඹුරුව" }
+      ];
+
+      noiseItems = [];
+      const radius = 26;
+      noiseData.forEach((item, idx) => {
+        noiseItems.push({
+          id: item.id,
+          type: item.type,
+          textEn: item.en,
+          textSi: item.si,
+          text: currentLanguage === 'en' ? item.en : item.si,
+          x: 0,
+          y: 0,
+          r: radius,
+          isLocked: false,
+          color: '#ffffff',
+          textColor: '#0f172a'
+        });
+      });
+
+      mapResponsiveCoordinates();
+    }
+
+    function checkStep0Completion() {
+      const allLocked = noiseItems.every(n => n.isLocked);
+      if (allLocked) {
+        stepCompleted[0] = true;
+        waveFriction = 0.0; // Clean, high speed wave flow
+        
+        // Complete state buttons transition
+        const btn = document.getElementById('btn0');
+        btn.innerText = dictionary[currentLanguage].btn0_completed;
+        btn.classList.add('completed-btn');
+        document.getElementById('tab0').classList.add('completed');
+        
+        createExplosiveCelebration(W / 2, H / 2, 'var(--success)');
+        showToast(dictionary[currentLanguage].toastSuccess, 'success');
+        updateGlobalMetrics();
+      }
+    }
+
+    /************************************************************************
+     * 6. GAME ENGINE 2 - QUADRATIC UNBUNDLING PUZZLE
+     ************************************************************************/
+    function initStep1() {
+      // Create bloated chaotic communication hub of 10 nodes
+      networkNodes = [];
+      const cx = W / 2;
+      const cy = H * 0.52;
+      const radius = Math.min(W * 0.38, 140);
+
+      for (let i = 0; i < 10; i++) {
+        const angle = (i * 2 * Math.PI) / 10;
+        networkNodes.push({
+          id: i,
+          x: cx + radius * Math.cos(angle) * (1.1 + Math.random() * 0.1),
+          y: cy + radius * Math.sin(angle) * 0.65,
+          squad: 'A', // Initial state: Squad A
+          r: 12,
+          pulse: Math.random() * Math.PI
+        });
+      }
+      recalculateQuadraticChannels();
+    }
+
+    function recalculateQuadraticChannels() {
+      if (networkNodes.length === 0) return;
+      const squadA_count = networkNodes.filter(n => n.squad === 'A').length;
+      const squadB_count = networkNodes.filter(n => n.squad === 'B').length;
+
+      // Quadratic Channel Formula: n(n-1)/2
+      const channelsA = (squadA_count * (squadA_count - 1)) / 2;
+      const channelsB = (squadB_count * (squadB_count - 1)) / 2;
+      
+      // Plus 1 cross-functional Liaison interface coordination bridge
+      const optimizedTotal = channelsA + channelsB + 1;
+      
+      document.getElementById('valOptimizedChannels').innerText = optimizedTotal;
+
+      // Visual color updates based on balance target (5 each)
+      if (squadA_count === 5 && squadB_count === 5) {
+        document.getElementById('valOptimizedChannels').style.color = 'var(--success)';
+      } else {
+        document.getElementById('valOptimizedChannels').style.color = 'var(--warning)';
+      }
+    }
+
+    function validateStep1() {
+      if (networkNodes.length === 0) return;
+      const squadA_count = networkNodes.filter(n => n.squad === 'A').length;
+      const squadB_count = networkNodes.filter(n => n.squad === 'B').length;
+      const dict = dictionary[currentLanguage];
+
+      if (squadA_count === 5 && squadB_count === 5) {
+        stepCompleted[1] = true;
+        createExplosiveCelebration(W / 2, H / 2, 'var(--success)');
+        
+        const btn = document.getElementById('btn1');
+        btn.innerText = dict.btn1_completed;
+        btn.classList.add('completed-btn');
+        document.getElementById('tab1').classList.add('completed');
+        
+        showToast(dict.toastSuccess, 'success');
+        updateGlobalMetrics();
+      } else {
+        createExplosiveCelebration(W / 2, H / 2, 'var(--warning)');
+        showToast(dict.toastIncorrect, 'warning');
+      }
+    }
+
+    /************************************************************************
+     * 7. GAME ENGINE 3 - MEETING TIMELINE PIPELINE
+     ************************************************************************/
+    function initStep2() {
+      stepCompleted[2] = false;
+      const blocksData = [
+        { id: 'during', en: "Clock-keeping & Clock-stop", si: "කාල පාලනය හා මෙහෙයවීම" },
+        { id: 'pre', en: "Outcome Agenda 24h Early", si: "පැය 24කට පෙර න්‍යාය පත්‍රය" },
+        { id: 'post', en: "Task-Owner-Deadline Matrix", si: "වගකීම් බෙදාහැරීමේ පත්‍රිකාව" }
+      ];
+
+      timelineBlocks = [];
+      blocksData.forEach((b, idx) => {
+        timelineBlocks.push({
+          id: b.id,
+          textEn: b.en,
+          textSi: b.si,
+          text: currentLanguage === 'en' ? b.en : b.si,
+          x: 0,
+          y: 0,
+          w: 100,
+          h: 40,
+          isLocked: false,
+          color: '#ffffff',
+          textColor: '#0f172a',
+          socketIdx: -1
+        });
+      });
+
+      mapResponsiveCoordinates();
+    }
+
+    function checkStep2Completion() {
+      const allLocked = timelineBlocks.every(b => b.isLocked);
+      if (allLocked) {
+        stepCompleted[2] = true;
+        const btn = document.getElementById('btn2');
+        btn.innerText = dictionary[currentLanguage].btn2_completed;
+        btn.classList.add('completed-btn');
+        document.getElementById('tab2').classList.add('completed');
+        
+        createExplosiveCelebration(W / 2, H / 2, 'var(--success)');
+        showToast(dictionary[currentLanguage].toastSuccess, 'success');
+        updateGlobalMetrics();
+      }
+    }
+
+    /************************************************************************
+     * 8. GAME ENGINE 4 - SANDBOX EQUILIBRIUM & REWRITE
+     ************************************************************************/
+    const emailDrafts = {
+      clarity: {
+        low: "Subject: SYSTEM ERROR REPORT.\nThere are some system crashes happening at Bangalore software team setup that might cause total failure.",
+        high: "Subject: URGENT ACTION: Resolved Milestone Compliance Blockage [BLUF]\nBangalore Sensor logs indicate critical integration failures blocking compliance."
+      },
+      concrete: {
+        low: "We discovered some bad errors. Please review overall code structure to prevent more problems occurring.",
+        high: "Failure parameters matched integration test suite error code #E409. Please deploy the sensor bug patch immediately."
+      },
+      courtesy: {
+        low: "This is a failure of your team. Fix this immediately to prevent escalations.",
+        high: "Thank you for your fast responsiveness. Let's work together to resolve this milestone today. Regards, Engineering Team."
+      }
+    };
+
+    function updateBalanceSliders() {
+      balanceValClarity = parseInt(document.getElementById('sldClarity').value);
+      balanceValConcrete = parseInt(document.getElementById('sldConcrete').value);
+      balanceValCourtesy = parseInt(document.getElementById('sldCourtesy').value);
+
+      document.getElementById('valClarity').innerText = balanceValClarity + '%';
+      document.getElementById('valConcrete').innerText = balanceValConcrete + '%';
+      document.getElementById('valCourtesy').innerText = balanceValCourtesy + '%';
+
+      // Update email draft preview text
+      let combinedDraft = "";
+      
+      if (balanceValClarity >= 80) combinedDraft += emailDrafts.clarity.high + "\n\n";
+      else combinedDraft += emailDrafts.clarity.low + "\n\n";
+
+      if (balanceValConcrete >= 80) combinedDraft += emailDrafts.concrete.high + "\n\n";
+      else combinedDraft += emailDrafts.concrete.low + "\n\n";
+
+      if (balanceValCourtesy >= 80) combinedDraft += emailDrafts.courtesy.high;
+      else combinedDraft += emailDrafts.courtesy.low;
+
+      document.getElementById('draftLivePreview').innerText = combinedDraft;
+
+      // Adjust scales angle in Canvas
+      const imbalance = (balanceValClarity + balanceValConcrete + balanceValCourtesy) / 3;
+      beamRotationAngle = ((100 - imbalance) / 100) * 0.22;
+
+      // Auto-validate once everything exceeds 80% (Optimized Standard reached)
+      if (balanceValClarity >= 80 && balanceValConcrete >= 80 && balanceValCourtesy >= 80) {
+        if (!stepCompleted[3]) {
+          stepCompleted[3] = true;
+          const btn = document.getElementById('btn3');
+          btn.innerText = dictionary[currentLanguage].btn3_completed;
+          btn.classList.add('completed-btn');
+          document.getElementById('tab3').classList.add('completed');
+          
+          createExplosiveCelebration(W / 2, H * 0.4, 'var(--success)');
+          showToast(dictionary[currentLanguage].toastBalanced, 'success');
+          updateGlobalMetrics();
+        }
+      } else {
+        if (stepCompleted[3]) {
+          stepCompleted[3] = false;
+          const btn = document.getElementById('btn3');
+          btn.innerText = dictionary[currentLanguage].btn3_validate;
+          btn.classList.remove('completed-btn');
+          document.getElementById('tab3').classList.remove('completed');
+          updateGlobalMetrics();
+        }
+      }
+    }
+
+    function validateStep3() {
+      const dict = dictionary[currentLanguage];
+      if (balanceValClarity >= 80 && balanceValConcrete >= 80 && balanceValCourtesy >= 80) {
+        showCertModal();
+      } else {
+        createExplosiveCelebration(W / 2, H * 0.45, 'var(--warning)');
+        showToast(dict.toastIncorrect, 'warning');
+      }
+    }
+
+    /************************************************************************
+     * 9. PROGRESS EVALUATION & DYNAMIC MEDAL SYSTEM
+     ************************************************************************/
+    function updateGlobalMetrics() {
+      // Calculate overall module progression percentage
+      const completedCount = stepCompleted.filter(v => v === true).length;
+      const totalProgress = (completedCount / 4) * 100;
+      
+      document.getElementById('mainProgressFill').style.width = totalProgress + '%';
+
+      // Unlock professional certificate button trigger
+      const trigger = document.getElementById('badgeTrigger');
+      if (completedCount === 4) {
+        trigger.classList.add('unlocked');
+        showToast(currentLanguage === 'en' ? "Amazing! All activities completed. Touch the Golden Star to unlock certificate!" : "විශිෂ්ටයි! සියලුම පියවර සම්පූර්ණයි. සහතිකය සඳහා රන් තරුව ස්පර්ශ කරන්න!", 'success');
+      } else {
+        trigger.classList.remove('unlocked');
+      }
+
+      updateBadgeTooltip();
+    }
+
+    /************************************************************************
+     * 10. REAL-TIME INPUTS & DRAG-AND-DROP COORDINATION
+     ************************************************************************/
+    function setupInputListeners() {
+      // Touch coordinates mapping
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        handleInteractionStart(getEventCoordinates(e));
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        handleInteractionMove(getEventCoordinates(e));
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        handleInteractionEnd();
+      }, { passive: false });
+
+      // Mouse standard fallbacks
+      canvas.addEventListener('mousedown', (e) => {
+        handleInteractionStart(getEventCoordinates(e));
+      });
+
+      canvas.addEventListener('mousemove', (e) => {
+        handleInteractionMove(getEventCoordinates(e));
+      });
+
+      canvas.addEventListener('mouseup', () => {
+        handleInteractionEnd();
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        handleInteractionEnd();
+      });
+    }
+
+    function getEventCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      let clientX, clientY;
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function handleInteractionStart(coords) {
+      // Guard against interaction if game overlay screen is still covering
+      if (!gameStarted[activeTab]) return;
+
+      mouse.x = coords.x;
+      mouse.y = coords.y;
+      mouse.isDown = true;
+
+      // STEP 1 - Noise sorting interaction checks
+      if (activeTab === 0 && !stepCompleted[0]) {
+        for (let i = 0; i < noiseItems.length; i++) {
+          const item = noiseItems[i];
+          if (!item.isLocked) {
+            const distance = Math.hypot(item.x - mouse.x, item.y - mouse.y);
+            if (distance < item.r + 5) {
+              dragIndex = i;
+              item.color = 'var(--accent-light)';
+              break;
+            }
+          }
+        }
+      }
+
+      // STEP 2 - Dynamic Clique assignment click triggers
+      if (activeTab === 1 && !stepCompleted[1] && networkNodes.length > 0) {
+        for (let i = 0; i < networkNodes.length; i++) {
+          const node = networkNodes[i];
+          const dist = Math.hypot(node.x - mouse.x, node.y - mouse.y);
+          if (dist < node.r + 10) {
+            // Toggle squad partition assignment dynamically on click
+            node.squad = (node.squad === 'A') ? 'B' : 'A';
+            createExplosiveCelebration(node.x, node.y, (node.squad === 'A') ? '#0284c7' : '#ea580c');
+            recalculateQuadraticChannels();
+            break;
+          }
+        }
+      }
+
+      // STEP 3 - Timeline chronological positioning checks
+      if (activeTab === 2 && !stepCompleted[2]) {
+        for (let i = 0; i < timelineBlocks.length; i++) {
+          const block = timelineBlocks[i];
+          if (!block.isLocked) {
+            if (mouse.x >= block.x && mouse.x <= block.x + block.w &&
+                mouse.y >= block.y && mouse.y <= block.y + block.h) {
+              dragIndex = i;
+              block.color = 'var(--accent-light)';
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    function handleInteractionMove(coords) {
+      if (!mouse.isDown || dragIndex === -1) return;
+      mouse.x = coords.x;
+      mouse.y = coords.y;
+
+      if (activeTab === 0) {
+        const item = noiseItems[dragIndex];
+        item.x = mouse.x;
+        item.y = mouse.y;
+      }
+
+      if (activeTab === 2) {
+        const block = timelineBlocks[dragIndex];
+        block.x = mouse.x - block.w / 2;
+        block.y = mouse.y - block.h / 2;
+      }
+    }
+
+    function handleInteractionEnd() {
+      if (!mouse.isDown) return;
+      mouse.isDown = false;
+
+      // Step 1: Sorting evaluate drag snapping bounds
+      if (activeTab === 0 && dragIndex !== -1) {
+        const item = noiseItems[dragIndex];
+        item.color = '#ffffff';
+
+        let snapped = false;
+        for (let filter of filterBays) {
+          if (item.type === filter.id) {
+            if (item.x >= filter.x && item.x <= filter.x + filter.w &&
+                item.y >= filter.y && item.y <= filter.y + filter.h) {
+              
+              // Target hit triggered successfully
+              item.x = filter.x + filter.w / 2 + (Math.random() - 0.5) * 40;
+              item.y = filter.y + filter.h / 2;
+              item.isLocked = true;
+              item.color = 'var(--success-light)';
+              item.textColor = 'var(--success)';
+              snapped = true;
+              createExplosiveCelebration(item.x, item.y, 'var(--success)');
+              break;
+            }
+          }
+        }
+
+        // Return components back on bad snaps
+        if (!snapped) {
+          const col = dragIndex % 3;
+          const row = Math.floor(dragIndex / 3);
+          item.x = W * 0.15 + col * (W * 0.3);
+          item.y = H * 0.52 + row * 44;
+          createExplosiveCelebration(mouse.x, mouse.y, 'var(--warning)');
+        }
+        dragIndex = -1;
+        checkStep0Completion();
+      }
+
+      // Step 3: Governance Pipeline drag snapping bounds
+      if (activeTab === 2 && dragIndex !== -1) {
+        const block = timelineBlocks[dragIndex];
+        block.color = '#ffffff';
+
+        let snapped = false;
+        for (let i = 0; i < pipelineBays.length; i++) {
+          const bay = pipelineBays[i];
+          if (block.id === bay.id) {
+            // Center of drag target intersection calculation
+            const bcX = block.x + block.w / 2;
+            const bcY = block.y + block.h / 2;
+
+            if (bcX >= bay.x && bcX <= bay.x + bay.w &&
+                bcY >= bay.y && bcY <= bay.y + bay.h) {
+              
+              block.x = bay.x + (bay.w - block.w) / 2;
+              block.y = bay.y + (bay.h - block.h) / 2;
+              block.isLocked = true;
+              block.color = 'var(--success-light)';
+              block.textColor = 'var(--success)';
+              block.socketIdx = i;
+              snapped = true;
+              createExplosiveCelebration(bcX, bcY, 'var(--success)');
+              break;
+            }
+          }
+        }
+
+        if (!snapped) {
+          const initialIndices = {'during': 0, 'pre': 1, 'post': 2};
+          const baseIdx = initialIndices[block.id];
+          block.x = W * 0.05 + baseIdx * (W * 0.31);
+          block.y = H * 0.72;
+          createExplosiveCelebration(mouse.x, mouse.y, 'var(--warning)');
+        }
+        dragIndex = -1;
+        checkStep2Completion();
+      }
+    }
+
+    /************************************************************************
+     * 11. PARTICLE SYSTEM ENGINE
+     ************************************************************************/
+    function createExplosiveCelebration(x, y, color) {
+      for (let i = 0; i < 20; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6 - 1,
+          size: Math.random() * 4 + 2,
+          color: color || '#22c55e',
+          alpha: 1,
+          decay: Math.random() * 0.02 + 0.015
+        });
+      }
+    }
+
+    function renderActiveParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.1; // gravity acceleration
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    /************************************************************************
+     * 12. MASTER CANVAS RENDERING LOOP
+     ************************************************************************/
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Only draw dynamic elements on canvas if the active screen covers are dismissed
+      if (gameStarted[activeTab]) {
+        if (activeTab === 0) renderScene0();
+        else if (activeTab === 1) renderScene1();
+        else if (activeTab === 2) renderScene2();
+        else if (activeTab === 3) renderScene3();
+      } else {
+        // Draw elegant placeholder background pattern behind covers
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < W; i += 20) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, H);
+          ctx.stroke();
+        }
+      }
+
+      renderActiveParticles();
+      requestAnimationFrame(animate);
+    }
+
+    // --- SCENE 0: SMCR PROPAGATION RENDER ---
+    function renderScene0() {
+      // Background grid lines indicating propagation flow
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < W; i += 25) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, H);
+        ctx.stroke();
+      }
+
+      // Draw active structural filter boxes
+      const dict = dictionary[currentLanguage];
+      filterBays.forEach(bay => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.5)';
+        ctx.strokeStyle = bay.color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        drawRoundedRect(ctx, bay.x, bay.y, bay.w, bay.h, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '800 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        const rawLabel = bay.label === 'bayTechLabel' ? dict.bayTechLabel : dict.baySocioLabel;
+        ctx.fillText(rawLabel, bay.x + bay.w / 2, bay.y + bay.h - 10);
+        ctx.restore();
+      });
+
+      // Render clean signal waves propagating through
+      ctx.save();
+      ctx.strokeStyle = stepCompleted[0] ? '#22c55e' : '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < signalWaves.length; i++) {
+        const wave = signalWaves[i];
+        wave.phase += stepCompleted[0] ? 0.15 : 0.05; // clean fast propagation
+        
+        // Simulating high noise wave friction distortion
+        const distortion = stepCompleted[0] ? 0 : Math.sin(wave.phase * 2) * 12 * waveFriction;
+        const waveY = H * 0.44 + Math.sin(wave.phase) * 15 + distortion;
+        
+        if (i === 0) ctx.moveTo(wave.x, waveY);
+        else ctx.lineTo(wave.x, waveY);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Render floating noise blocks
+      noiseItems.forEach(item => {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.3)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 3;
+
+        ctx.fillStyle = item.color;
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = item.isLocked ? 'var(--success)' : 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = item.isLocked ? 3 : 1.5;
+        ctx.stroke();
+
+        // Label wrap within circle
+        ctx.fillStyle = item.textColor;
+        ctx.font = '800 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        wrapText(ctx, item.text, item.x, item.y, item.r * 1.7, 10);
+        ctx.restore();
+      });
+    }
+
+    // --- SCENE 1: TEAM CLIQUE GRAPH DRAW ---
+    function renderScene1() {
+      if (networkNodes.length === 0) return;
+
+      // Outer border indicators for groups
+      ctx.save();
+      // Squad A Arena (Left side)
+      ctx.fillStyle = 'rgba(2, 132, 199, 0.05)';
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.12)';
+      ctx.lineWidth = 1;
+      drawRoundedRect(ctx, 12, 12, W * 0.45, H - 24, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // Squad B Arena (Right side)
+      ctx.fillStyle = 'rgba(234, 88, 12, 0.05)';
+      ctx.strokeStyle = 'rgba(234, 88, 12, 0.12)';
+      ctx.lineWidth = 1;
+      drawRoundedRect(ctx, W * 0.52, 12, W * 0.45, H - 24, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Physics Attraction - Pull nodes to group targets dynamically
+      const targetA_X = W * 0.25;
+      const targetB_X = W * 0.75;
+      const targetY = H / 2;
+
+      networkNodes.forEach(node => {
+        const tx = (node.squad === 'A') ? targetA_X : targetB_X;
+        const ty = targetY;
+        
+        // Gentle spring force integration
+        node.x += (tx - node.x) * 0.12;
+        node.y += (ty - node.y) * 0.12;
+        
+        // Add minimal structural orbits to prevent node overlaps
+        const indexOffset = node.id * (2 * Math.PI / 10);
+        node.pulse += 0.01;
+        node.x += Math.cos(node.pulse + indexOffset) * 1.2;
+        node.y += Math.sin(node.pulse + indexOffset) * 0.6;
+      });
+
+      // Render connected lines (Communication channels)
+      ctx.save();
+      ctx.lineWidth = 0.8;
+      
+      for (let i = 0; i < networkNodes.length; i++) {
+        for (let j = i + 1; j < networkNodes.length; j++) {
+          const n1 = networkNodes[i];
+          const n2 = networkNodes[j];
+          
+          if (n1.squad === n2.squad) {
+            // Internal lines color-mapped based on squad assignment
+            ctx.strokeStyle = (n1.squad === 'A') ? 'rgba(2, 132, 199, 0.15)' : 'rgba(234, 88, 12, 0.15)';
+            ctx.beginPath();
+            ctx.moveTo(n1.x, n1.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw cross-liaison bridge link between Squad A and Squad B
+      const nodeA = networkNodes.find(n => n.squad === 'A');
+      const nodeB = networkNodes.find(n => n.squad === 'B');
+      if (nodeA && nodeB) {
+        ctx.strokeStyle = 'var(--gold)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(nodeA.x, nodeA.y);
+        ctx.lineTo(nodeB.x, nodeB.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Draw individual team nodes
+      networkNodes.forEach(node => {
+        ctx.save();
+        ctx.fillStyle = (node.squad === 'A') ? '#0284c7' : '#ea580c';
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 8;
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Node ID tag labels
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(node.id + 1, node.x, node.y);
+        ctx.restore();
+      });
+
+      // Squad ID label overlays
+      ctx.save();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '800 10px Inter, sans-serif';
+      ctx.fillText("SQUAD A", W * 0.06, 28);
+      ctx.fillText("SQUAD B", W * 0.81, 28);
+      ctx.restore();
+    }
+
+    // --- SCENE 2: TIMELINE GOVERNANCE PIPELINE ---
+    function renderScene2() {
+      // Draw target sockets
+      pipelineBays.forEach(bay => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.6)';
+        ctx.strokeStyle = bay.color;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        drawRoundedRect(ctx, bay.x, bay.y, bay.w, bay.h, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(bay.label, bay.x + bay.w / 2, bay.y + 20);
+        ctx.restore();
+      });
+
+      // Draw operational timeline block elements
+      timelineBlocks.forEach(block => {
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.2)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 3;
+
+        ctx.fillStyle = block.color;
+        drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 8);
+        ctx.fill();
+
+        ctx.strokeStyle = block.isLocked ? 'var(--success)' : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = block.isLocked ? 3.5 : 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = block.textColor;
+        ctx.font = '800 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        wrapText(ctx, block.text, block.x + block.w / 2, block.y + block.h / 2, block.w - 10, 11);
+        ctx.restore();
+      });
+    }
+
+    // --- SCENE 3: PHYSICAL SCALE EQUILIBRIUM ---
+    function renderScene3() {
+      const cx = W / 2;
+      const baseLineY = H * 0.78;
+
+      // Draw Support Base Pillar
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, baseLineY + 12);
+      ctx.lineTo(cx + 24, baseLineY + 12);
+      ctx.lineTo(cx + 8, baseLineY - 45);
+      ctx.lineTo(cx - 8, baseLineY - 45);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Top Rotational Balance Beam
+      const beamLen = W * 0.38;
+      const barY = baseLineY - 45;
+
+      ctx.save();
+      ctx.translate(cx, barY);
+      ctx.rotate(beamRotationAngle);
+
+      // Rotating bar design
+      ctx.strokeStyle = 'var(--gold)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-beamLen, 0);
+      ctx.lineTo(beamLen, 0);
+      ctx.stroke();
+
+      // Rigging ropes hanging pans
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      
+      // Left pan strings
+      ctx.beginPath();
+      ctx.moveTo(-beamLen, 0);
+      ctx.lineTo(-beamLen - 20, 50);
+      ctx.lineTo(-beamLen + 20, 50);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Right pan strings
+      ctx.beginPath();
+      ctx.moveTo(beamLen, 0);
+      ctx.lineTo(beamLen - 20, 50);
+      ctx.lineTo(beamLen + 20, 50);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Pans base platforms
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.ellipse(-beamLen, 50, 24, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.beginPath();
+      ctx.ellipse(beamLen, 50, 24, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Live Readability Quality Weight representations
+      const leftPanX = cx - beamLen * Math.cos(beamRotationAngle) - 50 * Math.sin(beamRotationAngle);
+      const leftPanY = barY - beamLen * Math.sin(beamRotationAngle) + 50 * Math.cos(beamRotationAngle);
+
+      const rightPanX = cx + beamLen * Math.cos(beamRotationAngle) - 50 * Math.sin(beamRotationAngle);
+      const rightPanY = barY + beamLen * Math.sin(beamRotationAngle) + 50 * Math.cos(beamRotationAngle);
+
+      // Left load (Unrefined Draft warning)
+      ctx.save();
+      ctx.fillStyle = (stepCompleted[3]) ? 'var(--success)' : 'var(--warning)';
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(leftPanX - 18, leftPanY);
+      ctx.lineTo(leftPanX + 18, leftPanY);
+      ctx.lineTo(leftPanX + 10, leftPanY - 26);
+      ctx.lineTo(leftPanX - 10, leftPanY - 26);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("DRAFT", leftPanX, leftPanY - 10);
+      ctx.restore();
+
+      // Right load (Executive Reference standard)
+      ctx.save();
+      ctx.fillStyle = 'var(--gold)';
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(rightPanX - 18, rightPanY);
+      ctx.lineTo(rightPanX + 18, rightPanY);
+      ctx.lineTo(rightPanX + 10, rightPanY - 26);
+      ctx.lineTo(rightPanX - 10, rightPanY - 26);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("GOLD", rightPanX, rightPanY - 10);
+      ctx.restore();
+
+      // Readability fog score dynamic box
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = (stepCompleted[3]) ? 'var(--success)' : '#475569';
+      ctx.lineWidth = 1.5;
+      drawRoundedRect(ctx, cx - 120, H * 0.82, 240, 24, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      
+      // Simulating real dynamic fog scores based on balance average
+      const balanceSum = (balanceValClarity + balanceValConcrete + balanceValCourtesy);
+      const simulatedGrade = Math.max(8, Math.floor(18 - (balanceSum / 300) * 10));
+      
+      const label = currentLanguage === 'en' ? "Gunning-Fog Index:" : "කියවීමේ පහසුව:";
+      const status = simulatedGrade <= 9 ? " (ELITE WRITING)" : " (ADMIN FRICTION)";
+      ctx.fillText(`${label} Grade ${simulatedGrade}${status}`, cx, H * 0.93);
+      ctx.restore();
+    }
+
+    /************************************************************************
+     * 13. GEOMETRIC HELPER FUNCTIONS
+     ************************************************************************/
+    function drawRoundedRect(ctx, x, y, w, h, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      if (!text) return;
+      const words = text.split(" ");
+      let line = "";
+      let lines = [];
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        const metrics = ctx.measureText(testLine);
+        const testWidth = metrics.width;
+        if (testWidth > maxWidth && n > 0) {
+          lines.push(line);
+          line = words[n] + " ";
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line);
+
+      const totalH = lines.length * lineHeight;
+      const startY = y - totalH / 2 + lineHeight / 2;
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], x, startY + i * lineHeight);
+      }
+    }
+
+    /************************************************************************
+     * 14. RESET BUTTON CONTROLLERS
+     ************************************************************************/
+    function resetStep(idx) {
+      createExplosiveCelebration(W / 2, H / 2, '#38bdf8');
+      stepCompleted[idx] = false;
+      
+      const btn = document.getElementById('btn' + idx);
+      const tab = document.getElementById('tab' + idx);
+      btn.classList.remove('completed-btn');
+      tab.classList.remove('completed');
+      
+      if (idx === 0) {
+        initStep0();
+        btn.innerText = dictionary[currentLanguage].btn0_restart;
+      }
+      if (idx === 2) {
+        initStep2();
+        btn.innerText = dictionary[currentLanguage].btn2_restart;
+      }
+      
+      updateGlobalMetrics();
+    }
+
+    function showCertModal() {
+      document.getElementById('certModal').classList.add('open');
+    }
+
+    function closeCertModal() {
+      document.getElementById('certModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
